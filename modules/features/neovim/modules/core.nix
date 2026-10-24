@@ -19,6 +19,9 @@
 
     git.neogit = {
       enable = true;
+      setupOpts = {
+        graph_style = "kitty";
+      };
     };
 
     visuals = {
