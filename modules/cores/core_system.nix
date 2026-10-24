@@ -30,6 +30,7 @@
     environment.systemPackages = [
       pkgs.htop
       pkgs.git
+      pkgs.qdirstat
     ];
   };
 }
