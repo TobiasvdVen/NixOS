@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    flake-parts.url = "github:hercules-ci/flake-parts";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -47,10 +46,14 @@
 
       ./modules/parts.nix
     ];
-
-    output = inputs.flake-parts.lib.mkFlake {inherit inputs;} {
-      imports = modules;
+  in {
+    modules = {
+      nixos = {};
+      nvf = {};
+      home-manager = {};
     };
-  in
-    output;
+    systems = {};
+
+    packages = {};
+  };
 }
