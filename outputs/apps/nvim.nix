@@ -1,8 +1,11 @@
-{inputs, ...}: let
-  r_neovim-root = import ./../modules/nvf/roots/root_nvim-tobias.nix;
+{
+  inputs,
+  unstable,
+  ...
+}: let
   a_neovim-configuration = inputs.nvf.lib.neovimConfiguration {
-    pkgs = inputs.unstable;
-    modules = [r_neovim-root];
+    pkgs = unstable;
+    modules = [./../modules/nvf/roots/root_nvim-tobias.nix];
   };
 in
   a_neovim-configuration.neovim

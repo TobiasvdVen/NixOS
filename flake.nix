@@ -24,12 +24,14 @@
 
   outputs = inputs: let
     pkgs = import inputs.nixpkgs;
+    unstable = import inputs.unstable;
 
     f_create_nixos_configuration = h_host:
       pkgs.lib.nixosSystem {
         modules = [h_host];
         specialArgs = {
           inherit inputs;
+          inherit unstable;
         };
       };
 
@@ -37,7 +39,10 @@
     h_tobias-pc = import ./outputs/modules/nixos/hosts/host_tobias-pc.nix;
     c_tobias-pc = f_create_nixos_configuration h_tobias-pc;
 
-    d_nvim = import ./outputs/apps/nvim.nix {inherit inputs;};
+    d_nvim = import ./outputs/apps/nvim.nix {
+      inherit inputs;
+      inherit unstable;
+    };
   in {
     modules = {
       nixos = {
@@ -55,7 +60,18 @@
           system = import ./outputs/modules/nixos/cores/core_system.nix;
         };
       };
-      nvf = {};
+      nvf = {
+        roots = {
+          nvim-tobias = import ./outputs/modules/nvf/roots/root_nvim-tobias.nix;
+        };
+
+        core = import ./outputs/modules/nvf/core.nix;
+        assistant = import ./outputs/modules/nvf/assistant.nix;
+        keymaps = import ./outputs/modules/nvf/keymaps.nix;
+        lsp = import ./outputs/modules/nvf/lsp.nix;
+        overseer = import ./outputs/modules/nvf/overseer.nix;
+        theme = import ./outputs/modules/nvf/theme.nix;
+      };
       home-manager = {};
     };
     nixosConfigurations = {
