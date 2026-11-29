@@ -1,12 +1,12 @@
 {...}: let
   imports = [
-    ./../modules/core.nix
+    ./../core.nix
 
-    ./../modules/keymaps.nix
-    ./../modules/overseer.nix
-    ./../modules/theme.nix
-    ./../modules/assistant.nix
-    ./../modules/lsp.nix
+    ./../keymaps.nix
+    ./../overseer.nix
+    ./../theme.nix
+    ./../assistant.nix
+    ./../lsp.nix
     #./../submodules/presenterm.nix
   ];
 in {

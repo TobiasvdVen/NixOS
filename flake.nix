@@ -23,8 +23,13 @@
   };
 
   outputs = inputs: let
-    pkgs = import inputs.nixpkgs;
-    unstable = import inputs.unstable;
+    system = "x86_64-linux";
+    pkgs = import inputs.nixpkgs {
+      inherit system;
+    };
+    unstable = import inputs.unstable {
+      inherit system;
+    };
 
     f_create_nixos_configuration = h_host:
       pkgs.lib.nixosSystem {
@@ -79,7 +84,8 @@
     };
 
     apps = {
-      nvim = d_nvim;
+      nvim = builtins.trace (builtins.toJSON d_nvim) d_nvim;
+      #nvim = builtins.trace "KAAS" d_nvim;
     };
   };
 }
