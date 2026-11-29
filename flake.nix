@@ -31,12 +31,28 @@
       inherit system;
     };
 
+    f_noctalia = import ./../../../packages/noctalia.nix;
+    d_noctalia = f_noctalia {
+      inherit pkgs;
+      inherit inputs;
+    };
+
+    f_niri = import ./../../../packages/niri.nix;
+    d_niri = f_niri {
+      inherit pkgs;
+      inherit inputs;
+      lib = inputs.nixpkgs.lib;
+      inherit d_noctalia;
+    };
+
     f_create_nixos_configuration = h_host:
-      pkgs.lib.nixosSystem {
+      inputs.nixpkgs.lib.nixosSystem {
         modules = [h_host];
+        inherit pkgs;
         specialArgs = {
           inherit inputs;
           inherit unstable;
+          inherit d_niri;
         };
       };
 
@@ -44,7 +60,7 @@
     h_tobias-pc = import ./outputs/modules/nixos/hosts/host_tobias-pc.nix;
     c_tobias-pc = f_create_nixos_configuration h_tobias-pc;
 
-    d_nvim = import ./outputs/apps/nvim.nix {
+    d_nvim = import ./outputs/packages/nvim.nix {
       inherit inputs;
       inherit unstable;
     };
@@ -83,9 +99,10 @@
       tobias-pc = c_tobias-pc;
     };
 
-    apps = {
-      nvim = builtins.trace (builtins.toJSON d_nvim) d_nvim;
-      #nvim = builtins.trace "KAAS" d_nvim;
+    packages = {
+      x86_64-linux = {
+        nvim = builtins.trace (builtins.toJSON d_nvim) d_nvim;
+      };
     };
   };
 }
