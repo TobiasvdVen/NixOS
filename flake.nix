@@ -10,6 +10,7 @@
     };
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 
+    import-tree.url = "github:denful/import-tree";
     nvf.url = "github:notashelf/nvf";
     nvf-fork.url = "github:TobiasvdVen/nvf?ref=presenterm";
 
@@ -22,38 +23,47 @@
   };
 
   outputs = inputs: let
-    modules = [
-      ./modules/configurations/config_homelab.nix
-      ./modules/configurations/config_personal_monique.nix
-      ./modules/configurations/config_personal_tobias.nix
+    pkgs = import inputs.nixpkgs;
 
-      ./modules/cores/core_home_manager.nix
-      ./modules/cores/core_personal.nix
-      ./modules/cores/core_system.nix
+    f_create_nixos_configuration = h_host:
+      pkgs.lib.nixosSystem {
+        modules = [h_host];
+        specialArgs = {
+          inherit inputs;
+        };
+      };
 
-      ./modules/home/home_monique.nix
-      ./modules/home/home_tobias.nix
+    r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix;
+    h_tobias-pc = import ./outputs/modules/nixos/hosts/host_tobias-pc.nix;
+    c_tobias-pc = f_create_nixos_configuration h_tobias-pc;
 
-      ./modules/features/audio.nix
-      ./modules/features/disable_sleep.nix
-      ./modules/features/kde.nix
-      ./modules/features/niri.nix
-      ./modules/features/noctalia.nix
-      ./modules/features/ollama.nix
-      ./modules/features/xserver.nix
-      ./modules/features/zsa.nix
-      ./modules/features/neovim/neovim.nix
-
-      ./modules/parts.nix
-    ];
+    d_nvim = import ./outputs/apps/nvim.nix {inherit inputs;};
   in {
     modules = {
-      nixos = {};
+      nixos = {
+        roots = {
+          tobias-pc = r_tobias-pc;
+        };
+
+        hosts = {
+          tobias-pc = h_tobias-pc;
+        };
+
+        cores = {
+          home-manager = import ./outputs/modules/nixos/cores/core_home_manager.nix;
+          personal = import ./outputs/modules/nixos/cores/core_personal.nix;
+          system = import ./outputs/modules/nixos/cores/core_system.nix;
+        };
+      };
       nvf = {};
       home-manager = {};
     };
-    systems = {};
+    nixosConfigurations = {
+      tobias-pc = c_tobias-pc;
+    };
 
-    packages = {};
+    apps = {
+      nvim = d_nvim;
+    };
   };
 }
