@@ -1,33 +1,31 @@
-{self, ...}: {
-  flake.nixosModules.config-personal-tobias = {...}: {
-    imports = [
-      self.nixosModules.core-personal
+{...}: {
+  imports = [
+    ./../cores/core_personal.nix
 
-      # Ensure apps like keymapp have access to ZSA devices
-      self.nixosModules.zsa
+    # Ensure apps like keymapp have access to ZSA devices
+    ./../features/zsa.nix
 
-      self.nixosModules.niri
-      self.nixosModules.ollama
-    ];
+    ./../features/niri.nix
+    ./../features/ollama.nix
+  ];
 
-    users.users = {
-      tobias = {
-        isNormalUser = true;
-        extraGroups = [
-          "networkmanager"
-          "wheel"
-        ];
-      };
+  users.users = {
+    tobias = {
+      isNormalUser = true;
+      extraGroups = [
+        "networkmanager"
+        "wheel"
+      ];
     };
-
-    services.udisks2.enable = true;
-
-    nix.gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 16d";
-    };
-
-    home-manager.users.tobias = self.homeModules.home-tobias;
   };
+
+  services.udisks2.enable = true;
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 16d";
+  };
+
+  home-manager.users.tobias = self.homeModules.home-tobias;
 }

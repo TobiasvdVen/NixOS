@@ -1,34 +1,17 @@
 {
-  self,
+  pkgs,
+  unstable,
   inputs,
+  d_nvim,
   ...
 }: {
-  flake.homeModules.home-tobias = {pkgs, ...}: let
-    unstable = import inputs.unstable {
-      system = pkgs.system;
-    };
-  in {
-    home.stateVersion = "25.11";
+  home = {
+    stateVersion = "25.11";
 
-    home.username = "tobias";
-    home.homeDirectory = "/home/tobias";
-    programs.firefox = {
-      enable = true;
-      configPath = ".mozilla/firefox";
-    };
+    username = "tobias";
+    homeDirectory = "/home/tobias";
 
-    programs.fish.enable = true;
-    programs.ghostty = {
-      enable = true;
-      enableFishIntegration = true;
-      settings = {
-        theme = "Abernathy";
-        background-opacity = "0.95";
-        command = "fish";
-      };
-    };
-
-    home.packages = [
+    packages = [
       pkgs.zed-editor
       pkgs.discord
       pkgs.signal-desktop
@@ -51,7 +34,25 @@
 
       inputs.passivate.packages.${pkgs.system}.default
       inputs.gitfourchette.packages.${pkgs.system}.default
-      self.packages.${pkgs.system}.neovim
+      d_nvim
     ];
+  };
+
+  programs = {
+    firefox = {
+      enable = true;
+      configPath = ".mozilla/firefox";
+    };
+
+    fish.enable = true;
+    ghostty = {
+      enable = true;
+      enableFishIntegration = true;
+      settings = {
+        theme = "Abernathy";
+        background-opacity = "0.95";
+        command = "fish";
+      };
+    };
   };
 }

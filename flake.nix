@@ -45,25 +45,31 @@
       inherit d_noctalia;
     };
 
+    d_nvim = import ./outputs/packages/nvim.nix {
+      inherit inputs;
+      inherit unstable;
+    };
+
     f_create_nixos_configuration = h_host:
       inputs.nixpkgs.lib.nixosSystem {
-        modules = [h_host];
+        modules = [
+          h_host
+          ./hardware-configuration.nix
+        ];
+
         inherit pkgs;
+
         specialArgs = {
           inherit inputs;
           inherit unstable;
           inherit d_niri;
+          inherit d_nvim;
         };
       };
 
     r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix;
     h_tobias-pc = import ./outputs/modules/nixos/hosts/host_tobias-pc.nix;
     c_tobias-pc = f_create_nixos_configuration h_tobias-pc;
-
-    d_nvim = import ./outputs/packages/nvim.nix {
-      inherit inputs;
-      inherit unstable;
-    };
   in {
     modules = {
       nixos = {
