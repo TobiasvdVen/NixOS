@@ -23,53 +23,69 @@
   };
 
   outputs = inputs: let
-    system = "x86_64-linux";
-    pkgs = import inputs.nixpkgs {
-      inherit system;
-    };
-    unstable = import inputs.unstable {
-      inherit system;
+    f_niri = import ./outputs/packages/niri.nix;
+    f_noctalia = import ./outputs/packages/noctalia.nix;
+
+    f_buildPackages = system: let
+      pkgs = import inputs.nixpkgs {
+        inherit system;
+      };
+      unstable = import inputs.unstable {
+        inherit system;
+      };
+
+      d_noctalia = f_noctalia {
+        inherit pkgs;
+        inherit inputs;
+      };
+
+      d_niri = f_niri {
+        inherit pkgs;
+        inherit inputs;
+        lib = inputs.nixpkgs.lib;
+        inherit d_noctalia;
+      };
+
+      d_nvim = import ./outputs/packages/nvim.nix {
+        inherit inputs;
+        inherit unstable;
+      };
+    in {
+      nvim = d_nvim;
+      niri = d_niri;
+      noctalia = d_noctalia;
     };
 
-    f_noctalia = import ./../../../packages/noctalia.nix;
-    d_noctalia = f_noctalia {
-      inherit pkgs;
-      inherit inputs;
+    a_packages = {
+      x86_64-linux = f_buildPackages "x86_64-linux";
     };
 
-    f_niri = import ./../../../packages/niri.nix;
-    d_niri = f_niri {
-      inherit pkgs;
-      inherit inputs;
-      lib = inputs.nixpkgs.lib;
-      inherit d_noctalia;
-    };
+    f_create_nixos_configuration = h_host: s_system: a_packages: let
+      unstable = inputs.unstable {
+        system = s_system;
+      };
 
-    d_nvim = import ./outputs/packages/nvim.nix {
-      inherit inputs;
-      inherit unstable;
-    };
-
-    f_create_nixos_configuration = h_host:
+      a_systemPackages = a_packages.${s_system};
+    in
       inputs.nixpkgs.lib.nixosSystem {
         modules = [
           h_host
           ./hardware-configuration.nix
         ];
 
-        inherit pkgs;
+        system = s_system;
 
         specialArgs = {
           inherit inputs;
           inherit unstable;
-          inherit d_niri;
-          inherit d_nvim;
+          d_niri = a_systemPackages.niri;
+          d_nvim = a_systemPackages.nvim;
         };
       };
 
     r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix;
     h_tobias-pc = import ./outputs/modules/nixos/hosts/host_tobias-pc.nix;
-    c_tobias-pc = f_create_nixos_configuration h_tobias-pc;
+    c_tobias-pc = f_create_nixos_configuration h_tobias-pc "x86_64-linux" a_packages;
   in {
     modules = {
       nixos = {
@@ -105,10 +121,6 @@
       tobias-pc = c_tobias-pc;
     };
 
-    packages = {
-      x86_64-linux = {
-        nvim = builtins.trace (builtins.toJSON d_nvim) d_nvim;
-      };
-    };
+    packages = a_packages;
   };
 }
