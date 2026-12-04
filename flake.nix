@@ -60,32 +60,20 @@
       x86_64-linux = f_buildPackages "x86_64-linux";
     };
 
-    f_create_nixos_configuration = h_host: s_system: a_packages: let
-      unstable = inputs.unstable {
-        system = s_system;
-      };
-
-      a_systemPackages = a_packages.${s_system};
-    in
+    f_create_nixos_configuration = h_host: s_system:
       inputs.nixpkgs.lib.nixosSystem {
         modules = [
           h_host
+          inputs.home-manager.nixosModules.default
           ./hardware-configuration.nix
         ];
 
         system = s_system;
-
-        specialArgs = {
-          inherit inputs;
-          inherit unstable;
-          d_niri = a_systemPackages.niri;
-          d_nvim = a_systemPackages.nvim;
-        };
       };
 
     r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix;
     h_tobias-pc = import ./outputs/modules/nixos/hosts/host_tobias-pc.nix;
-    c_tobias-pc = f_create_nixos_configuration h_tobias-pc "x86_64-linux" a_packages;
+    c_tobias-pc = f_create_nixos_configuration h_tobias-pc "x86_64-linux";
   in {
     modules = {
       nixos = {

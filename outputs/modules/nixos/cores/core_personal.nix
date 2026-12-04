@@ -1,29 +1,30 @@
 {
   pkgs,
-  inputs,
+  d_nixos_tools,
   ...
-}: {
-  imports = [
-    ./../cores/core_system.nix
-    ./../cores/core_home_manager.nix
-    ./../features/audio.nix
-  ];
+}: let
+  core-system = import ./../cores/core_system.nix pkgs;
+  core-home-manager = import ./../cores/core_home_manager.nix;
 
-  programs.steam = {
-    enable = true;
+  audio = import ./../features/audio.nix;
+
+  programs = {
+    steam.enable = true;
+    gamemode.enable = true;
+    firefox.enable = true;
   };
-  programs.gamemode.enable = true;
 
-  programs.firefox.enable = true;
+  environment = {
+    systemPackages = [
+      pkgs.proton-vpn
 
-  environment.systemPackages = [
-    pkgs.proton-vpn
+      pkgs.wl-clipboard-rs
 
-    pkgs.wl-clipboard-rs
+      # For managing specific Proton versions for gaming with Steam
+      pkgs.protonup-ng
 
-    # For managing specific Proton versions for gaming with Steam
-    pkgs.protonup-ng
-
-    inputs.nixos-tools.packages.${pkgs.system}.nixos_tools
-  ];
-}
+      d_nixos_tools
+    ];
+  };
+in
+  programs // environment // core-system // core-home-manager // audio

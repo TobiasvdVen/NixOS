@@ -1,31 +1,41 @@
-{...}: {
-  imports = [
-    ./../cores/core_personal.nix
+let
+  a_core-personal = import ./../cores/core_personal.nix;
 
-    # Ensure apps like keymapp have access to ZSA devices
-    ./../features/zsa.nix
+  # Ensure apps like keymapp have access to ZSA devices
+  a_zsa = import ./../features/zsa.nix;
+  a_niri = import ./../features/niri.nix;
+  a_ollama = import ./../a_ollama.nix;
 
-    ./../features/niri.nix
-    ./../features/ollama.nix
-  ];
-
-  users.users = {
-    tobias = {
-      isNormalUser = true;
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-      ];
+  users = {
+    users = {
+      tobias = {
+        isNormalUser = true;
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+        ];
+      };
     };
   };
 
-  services.udisks2.enable = true;
-
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 16d";
+  services = {
+    udisks2 = {
+      enable = true;
+    };
   };
 
-  home-manager.users.tobias = self.homeModules.home-tobias;
-}
+  nix = {
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 16d";
+    };
+  };
+
+  home-manager = {
+    users = {
+      tobias = import ./../../home-manager/home_tobias.nix;
+    };
+  };
+in
+  a_core-personal // a_zsa // a_niri // a_ollama // users // services // nix // home-manager
