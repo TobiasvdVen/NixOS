@@ -1,9 +1,21 @@
-let
-  a_core-personal = import ./../cores/core_personal.nix;
+{
+  pkgs,
+  m_noctalia-greeter,
+  d_nixos_tools,
+  d_niri,
+}: let
+  a_core-personal = import ./../cores/core_personal.nix {
+    inherit pkgs;
+    inherit d_nixos_tools;
+  };
 
   # Ensure apps like keymapp have access to ZSA devices
   a_zsa = import ./../features/zsa.nix;
-  a_niri = import ./../features/niri.nix;
+  a_niri = import ./../features/niri.nix {
+    inherit pkgs;
+    inherit m_noctalia-greeter;
+    inherit d_niri;
+  };
   a_ollama = import ./../a_ollama.nix;
 
   users = {

@@ -1,11 +1,10 @@
 {
   pkgs,
-  inputs,
+  m_noctalia-greeter,
   d_niri,
-  ...
 }: {
   imports = [
-    inputs.noctalia-greeter.nixosModules.default
+    m_noctalia-greeter
   ];
 
   programs.niri = {

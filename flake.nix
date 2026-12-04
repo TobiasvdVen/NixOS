@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -14,72 +14,45 @@
     nvf-fork.url = "github:TobiasvdVen/nvf?ref=presenterm";
 
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
-    nixos-tools.url = "path:./nixos_tools";
 
+    nixos-tools.url = "path:./nixos_tools";
     passivate.url = "git+https://github.com/TobiasvdVenOrg/Passivate?ref=main&submodules=1";
   };
 
   outputs = inputs: let
-    f_niri = import ./outputs/packages/niri.nix;
-    f_noctalia = import ./outputs/packages/noctalia.nix;
-
-    f_buildPackages = system: let
-      pkgs = import inputs.nixpkgs {
-        inherit system;
-      };
-      unstable = import inputs.unstable {
-        inherit system;
-      };
-
-      d_noctalia = f_noctalia {
-        inherit pkgs;
-        inherit inputs;
-      };
-
-      d_niri = f_niri {
-        inherit pkgs;
-        inherit inputs;
-        lib = inputs.nixpkgs.lib;
-        inherit d_noctalia;
-      };
-
-      d_nvim = import ./outputs/packages/nvim.nix {
-        inherit inputs;
-        inherit unstable;
-      };
-    in {
-      nvim = d_nvim;
-      niri = d_niri;
-      noctalia = d_noctalia;
+    system = "x86_64-linux";
+    pkgs = import inputs.nixpkgs {
+      inherit system;
     };
+    unstable = import inputs.nixpkgs-unstable {
+      inherit system;
+    };
+    lib = inputs.nixpkgs.lib;
 
     a_packages = {
-      x86_64-linux = f_buildPackages "x86_64-linux";
+      ${system} = import ./nix_helpers/create_custom_packages.nix {
+        inherit pkgs;
+        inherit unstable;
+        inherit lib;
+        wrapper-modules = inputs.wrapper-modules;
+        nvf = inputs.nvf;
+        d_nixos-tools = inputs.nixos-tools;
+      };
     };
 
-    f_create_nixos_configuration = h_host: s_system:
-      inputs.nixpkgs.lib.nixosSystem {
-        modules = [
-          h_host
-          inputs.home-manager.nixosModules.default
-          ./hardware-configuration.nix
-        ];
-
-        system = s_system;
-      };
-
+    m_noctalia-greeter = inputs.noctalia-greeter.nixosModules.default;
     r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix;
-    h_tobias-pc = import ./outputs/modules/nixos/hosts/host_tobias-pc.nix;
-    c_tobias-pc = f_create_nixos_configuration h_tobias-pc "x86_64-linux";
+    c_tobias-pc = import ./nix_helpers/create_host.nix {
+      inherit lib;
+      root = r_tobias-pc;
+      name = "tobias-pc";
+      stateVersion = "25.11";
+    };
   in {
     modules = {
       nixos = {
         roots = {
           tobias-pc = r_tobias-pc;
-        };
-
-        hosts = {
-          tobias-pc = h_tobias-pc;
         };
 
         cores = {
@@ -88,6 +61,7 @@
           system = import ./outputs/modules/nixos/cores/core_system.nix;
         };
       };
+
       nvf = {
         roots = {
           nvim-tobias = import ./outputs/modules/nvf/roots/root_nvim-tobias.nix;
@@ -100,8 +74,10 @@
         overseer = import ./outputs/modules/nvf/overseer.nix;
         theme = import ./outputs/modules/nvf/theme.nix;
       };
+
       home-manager = {};
     };
+
     nixosConfigurations = {
       tobias-pc = c_tobias-pc;
     };

@@ -1,7 +1,6 @@
 {
   pkgs,
   d_nixos_tools,
-  ...
 }: let
   core-system = import ./../cores/core_system.nix pkgs;
   core-home-manager = import ./../cores/core_home_manager.nix;

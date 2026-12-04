@@ -1,13 +1,12 @@
 {
-  inputs,
   pkgs,
   lib,
+  wrapper-modules,
   d_noctalia,
-  ...
 }: let
   noctialia-exe = lib.getExe d_noctalia;
 
-  d_niri = inputs.wrapper-modules.wrappers.niri.wrap {
+  d_niri = wrapper-modules.wrappers.niri.wrap {
     inherit pkgs;
     settings = {
       spawn-at-startup = [noctialia-exe];
