@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
+pkgs: {
   home = {
     stateVersion = "25.11";
 
@@ -13,8 +9,6 @@
       pkgs.discord
       pkgs.signal-desktop
       pkgs.obsidian
-
-      inputs.gitfourchette.packages.${pkgs.system}.default
     ];
   };
 

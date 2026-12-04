@@ -23,9 +23,6 @@
       # Linux-compatible way to launch battle.net
       unstable.faugus-launcher
 
-      # diff tool used by gitfourchette
-      pkgs.meld
-
       pkgs.kdePackages.dolphin
       pkgs.kdePackages.kio-extras
       pkgs.kdePackages.kio
@@ -33,7 +30,6 @@
       pkgs.libmtp
 
       inputs.passivate.packages.${pkgs.system}.default
-      inputs.gitfourchette.packages.${pkgs.system}.default
       d_nvim
     ];
   };

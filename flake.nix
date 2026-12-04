@@ -10,16 +10,13 @@
     };
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 
-    import-tree.url = "github:denful/import-tree";
     nvf.url = "github:notashelf/nvf";
     nvf-fork.url = "github:TobiasvdVen/nvf?ref=presenterm";
 
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
     nixos-tools.url = "path:./nixos_tools";
-    nil.url = "github:oxalica/nil";
 
     passivate.url = "git+https://github.com/TobiasvdVenOrg/Passivate?ref=main&submodules=1";
-    gitfourchette.url = "github:TobiasvdVen/gitfourchette-nix?ref=main";
   };
 
   outputs = inputs: let
