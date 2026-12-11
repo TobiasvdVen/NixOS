@@ -1,9 +1,8 @@
 {
   pkgs,
   unstable,
-  inputs,
   d_nvim,
-  ...
+  d_passivate,
 }: {
   home = {
     stateVersion = "25.11";
@@ -29,7 +28,7 @@
       pkgs.kdePackages.kio-fuse
       pkgs.libmtp
 
-      inputs.passivate.packages.${pkgs.system}.default
+      d_passivate
       d_nvim
     ];
   };

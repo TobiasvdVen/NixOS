@@ -20,6 +20,9 @@ in
     modules = [
       root
       host_module
+
+      # We expect tooling to ensure a hardware-configuration.nix file is available in the parent directory (where flake.nix is)
+      # Hardware configuration is not committed to version control, but generated on the machine where a system is being installed
       ./../hardware-configuration.nix
     ];
   }

@@ -41,13 +41,29 @@
     };
 
     m_noctalia-greeter = inputs.noctalia-greeter.nixosModules.default;
-    r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix;
+    m_home-manager = inputs.home-manager.nixosModules.default;
+
+    d_nixos-tools = inputs.nixos-tools;
+
+    r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix {
+      inherit pkgs;
+      inherit unstable;
+      inherit m_noctalia-greeter;
+      inherit m_home-manager;
+      inherit d_nixos-tools;
+      d_niri = a_packages.${system}.niri;
+      d_nvim = a_packages.${system}.nvim;
+      d_passivate = inputs.passivate;
+    };
+
     c_tobias-pc = import ./nix_helpers/create_host.nix {
       inherit lib;
       root = r_tobias-pc;
       name = "tobias-pc";
       stateVersion = "25.11";
     };
+
+    t_zTests = import ./nix_helpers/z_tests.nix;
   in {
     modules = {
       nixos = {
@@ -83,5 +99,9 @@
     };
 
     packages = a_packages;
+
+    unitTests = {
+      inherit t_zTests;
+    };
   };
 }

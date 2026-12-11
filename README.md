@@ -42,6 +42,11 @@ some "installable", often with an executable file.
 
 `NeovimConfiguration`, type returned by `nvf.lib.neovimConfiguration`.
 
+### t_
+
+`Attribute Set`, but one that specifically contains attributes that begin with
+"test" and otherwise match the expected format for `nix-unit`.
+
 ## Structure
 
 ### Directories
