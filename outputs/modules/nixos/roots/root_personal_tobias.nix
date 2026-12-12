@@ -25,10 +25,9 @@
   };
   #a_ollama = import ./../features/ollama.nix pkgs;
 
-  x = builtins.trace a_core-personal a_core-personal;
   programs = z [
     (zz a_niri.programs "a_niri")
-    (zz x.programs "a_core-personal")
+    (zz a_core-personal.programs "a_core-personal")
   ];
 
   z_services = {

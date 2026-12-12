@@ -4,7 +4,6 @@
   lib,
   wrapper-modules,
   nvf,
-  d_nixos-tools,
 }: let
   d_noctalia = import ./../outputs/packages/noctalia.nix {
     inherit pkgs;
@@ -26,5 +25,4 @@ in {
   nvim = d_nvim;
   niri = d_niri;
   noctalia = d_noctalia;
-  nixos_tools = d_nixos-tools;
 }

@@ -1,4 +1,5 @@
 {
+  pkgs,
   lib,
   root,
   name,
@@ -17,6 +18,8 @@
   };
 in
   lib.nixosSystem {
+    inherit pkgs;
+
     modules = [
       root
       host_module

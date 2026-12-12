@@ -21,25 +21,39 @@
 
   outputs = inputs: let
     system = "x86_64-linux";
-    pkgs = import inputs.nixpkgs {
-      inherit system;
-    };
-    unstable = import inputs.nixpkgs-unstable {
-      inherit system;
-    };
     lib = inputs.nixpkgs.lib;
 
-    d_nixos-tools = inputs.nixos-tools;
+    f_allowUnfree = pkg: let
+      name = lib.getName pkg;
+    in
+      builtins.elem (builtins.trace name name) [
+        "discord"
+        "obsidian"
+        "keymapp"
+        "steam"
+        "steam-unwrapped"
+      ];
+
+    pkgs = import inputs.nixpkgs {
+      inherit system;
+      config.allowUnfreePredicate = f_allowUnfree;
+    };
+
+    unstable = import inputs.nixpkgs-unstable {
+      inherit system;
+      config.allowUnfreePredicate = f_allowUnfree;
+    };
 
     a_packages = {
-      ${system} = import ./nix_helpers/create_custom_packages.nix {
-        inherit pkgs;
-        inherit unstable;
-        inherit lib;
-        inherit (inputs) wrapper-modules;
-        inherit (inputs) nvf;
-        inherit d_nixos-tools;
-      };
+      ${system} =
+        import ./nix_helpers/create_custom_packages.nix {
+          inherit pkgs;
+          inherit unstable;
+          inherit lib;
+          inherit (inputs) wrapper-modules;
+          inherit (inputs) nvf;
+        }
+        // inputs.nixos-tools.packages.${system};
     };
 
     m_noctalia-greeter = inputs.noctalia-greeter.nixosModules.default;
@@ -50,13 +64,14 @@
       inherit unstable;
       inherit m_noctalia-greeter;
       inherit m_home-manager;
-      inherit d_nixos-tools;
+      d_nixos-tools = a_packages.${system}.nixos_tools;
       d_niri = a_packages.${system}.niri;
       d_nvim = a_packages.${system}.nvim;
-      d_passivate = inputs.passivate;
+      d_passivate = inputs.passivate.packages.${system}.default;
     };
 
     c_tobias-pc = import ./nix_helpers/create_host.nix {
+      inherit pkgs;
       inherit lib;
       root = r_tobias-pc;
       name = "tobias-pc";
