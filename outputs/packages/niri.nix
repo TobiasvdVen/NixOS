@@ -20,7 +20,7 @@
       binds = {
         "Mod+N".spawn-sh = lib.getExe pkgs.ghostty;
         "Mod+Escape".close-window = _: {};
-        "Mod+Space".spawn-sh = "${noctialia-exe} ipc call launcher toggle";
+        "Mod+Space".spawn-sh = "${noctialia-exe} msg panel-toggle launcher";
 
         "Mod+1".toggle-overview = {};
 
