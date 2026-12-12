@@ -15,7 +15,7 @@ local build_tobias_pc = {
         name = "build_tobias-pc",
         builder = function(params)
                 return {
-                        cmd = { "./scripts/rebuild_tobias.sh" },
+                        cmd = { "./scripts/rebuild_monique.sh" },
                         name = "build_tobias-pc",
                 }
         end,

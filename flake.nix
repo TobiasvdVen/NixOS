@@ -26,7 +26,7 @@
     f_allowUnfree = pkg: let
       name = lib.getName pkg;
     in
-      builtins.elem (builtins.trace name name) [
+      builtins.elem name [
         "discord"
         "obsidian"
         "keymapp"
@@ -70,11 +70,27 @@
       d_passivate = inputs.passivate.packages.${system}.default;
     };
 
-    c_tobias-pc = import ./nix_helpers/create_host.nix {
+    r_monique-pc = import ./outputs/modules/nixos/roots/root_personal_monique.nix {
+      inherit pkgs;
+      inherit m_home-manager;
+      d_nixos-tools = a_packages.${system}.nixos_tools;
+    };
+
+    f_create_host = import ./nix_helpers/create_host.nix;
+
+    c_tobias-pc = f_create_host {
       inherit pkgs;
       inherit lib;
       root = r_tobias-pc;
       name = "tobias-pc";
+      stateVersion = "25.11";
+    };
+
+    c_monique-pc = f_create_host {
+      inherit pkgs;
+      inherit lib;
+      root = r_monique-pc;
+      name = "monique-pc";
       stateVersion = "25.11";
     };
 
@@ -111,6 +127,7 @@
 
     nixosConfigurations = {
       tobias-pc = c_tobias-pc;
+      monique-pc = c_monique-pc;
     };
 
     packages = a_packages;
