@@ -29,21 +29,21 @@
     };
     lib = inputs.nixpkgs.lib;
 
+    d_nixos-tools = inputs.nixos-tools;
+
     a_packages = {
       ${system} = import ./nix_helpers/create_custom_packages.nix {
         inherit pkgs;
         inherit unstable;
         inherit lib;
-        wrapper-modules = inputs.wrapper-modules;
-        nvf = inputs.nvf;
-        d_nixos-tools = inputs.nixos-tools;
+        inherit (inputs) wrapper-modules;
+        inherit (inputs) nvf;
+        inherit d_nixos-tools;
       };
     };
 
     m_noctalia-greeter = inputs.noctalia-greeter.nixosModules.default;
     m_home-manager = inputs.home-manager.nixosModules.default;
-
-    d_nixos-tools = inputs.nixos-tools;
 
     r_tobias-pc = import ./outputs/modules/nixos/roots/root_personal_tobias.nix {
       inherit pkgs;
