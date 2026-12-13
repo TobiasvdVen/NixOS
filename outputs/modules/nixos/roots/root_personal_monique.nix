@@ -12,6 +12,8 @@
   };
 
   a_kde = import ./../features/kde.nix;
+  a_xserver = import ./../features/xserver.nix;
+
   z_home-manager = {
     users = {
       monique = import ./../../home-manager/home_monique.nix pkgs;
@@ -47,4 +49,5 @@ in
     (zz self "self")
     (zz a_core-personal' "a_core-personal")
     (zz a_kde' "a_kde")
+    (zz a_xserver "a_xserver")
   ]
