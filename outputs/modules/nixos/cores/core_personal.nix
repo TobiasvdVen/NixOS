@@ -32,6 +32,7 @@
   self = {
     programs = {
       steam.enable = true;
+      gamemode.enable = true;
     };
 
     inherit environment;
