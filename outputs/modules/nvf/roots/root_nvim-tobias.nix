@@ -1,4 +1,4 @@
-{...}: let
+let
   imports = [
     ./../core.nix
 
