@@ -9,6 +9,8 @@ pkgs: {
       pkgs.discord
       pkgs.signal-desktop
       pkgs.obsidian
+      pkgs.krita
+      pkgs.libreoffice
     ];
   };
 

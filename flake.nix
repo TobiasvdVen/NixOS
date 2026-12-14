@@ -92,7 +92,7 @@
       inherit lib;
       root = r_monique-pc;
       name = "monique-pc";
-      stateVersion = "25.11";
+      stateVersion = "26.05";
     };
 
     t_zTests = import ./nix_helpers/z_tests.nix;
