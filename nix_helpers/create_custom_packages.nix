@@ -17,12 +17,13 @@
     inherit d_noctalia;
   };
 
-  d_nvim = import ./../outputs/packages/nvim.nix {
+  a_nvim = import ./../outputs/packages/nvim.nix {
     inherit unstable;
     inherit nvf;
   };
 in {
-  nvim = d_nvim;
+  inherit (a_nvim) nvim;
+  inherit (a_nvim) nvim_wasm32;
   niri = d_niri;
   noctalia = d_noctalia;
 }

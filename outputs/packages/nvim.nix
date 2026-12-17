@@ -6,5 +6,12 @@
     pkgs = unstable;
     modules = [./../modules/nvf/roots/root_nvim-tobias.nix];
   };
-in
-  a_neovim-configuration.neovim
+
+  a_neovim-wasm32-configuration = nvf.lib.neovimConfiguration {
+    pkgs = unstable;
+    modules = [./../modules/nvf/roots/root_nvim-wasm32-tobias.nix];
+  };
+in {
+  nvim = a_neovim-configuration.neovim;
+  nvim_wasm32 = a_neovim-wasm32-configuration.neovim;
+}
