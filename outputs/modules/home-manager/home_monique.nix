@@ -1,4 +1,7 @@
-pkgs: {
+{
+  pkgs,
+  unstable,
+}: {
   home = {
     stateVersion = "25.11";
 
@@ -6,7 +9,7 @@ pkgs: {
     homeDirectory = "/home/monique";
 
     packages = [
-      pkgs.discord
+      unstable.discord
       pkgs.signal-desktop
       pkgs.obsidian
       pkgs.krita
