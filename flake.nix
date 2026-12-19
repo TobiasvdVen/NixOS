@@ -33,6 +33,8 @@
         "keymapp"
         "steam"
         "steam-unwrapped"
+        "nvidia-x11"
+        "nvidia-settings"
       ];
 
     pkgs = import inputs.nixpkgs {
@@ -73,8 +75,10 @@
 
     r_monique-pc = import ./outputs/modules/nixos/roots/root_personal_monique.nix {
       inherit pkgs;
+      inherit unstable;
       inherit m_home-manager;
       d_nixos-tools = a_packages.${system}.nixos_tools;
+      videoDrivers = ["nvidia"];
     };
 
     f_create_host = import ./nix_helpers/create_host.nix;
