@@ -40,9 +40,24 @@
         "Mod+Alt+K".move-window-up-or-to-workspace-up = {};
       };
 
-      window-rule = {
-        open-maximized = true;
-      };
+      window-rules = [
+        {
+          open-maximized = true;
+        }
+        {
+          matches = [
+            {
+              app-id = "firefox";
+              title = "^Picture-in-Picture$";
+            }
+          ];
+
+          open-floating = true;
+          open-maximized = false;
+          default-column-width = {fixed = 512;};
+          default-window-height = {fixed = 256;};
+        }
+      ];
 
       outputs = {
         "DP-1" = {
