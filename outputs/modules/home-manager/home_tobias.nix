@@ -12,7 +12,7 @@
 
     packages = [
       pkgs.zed-editor
-      pkgs.discord
+      unstable.discord
       pkgs.signal-desktop
       pkgs.obsidian
       pkgs.keymapp
