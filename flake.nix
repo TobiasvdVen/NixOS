@@ -85,6 +85,7 @@
 
     c_tobias-pc = f_create_host {
       inherit pkgs;
+      inherit unstable;
       inherit lib;
       root = r_tobias-pc;
       name = "tobias-pc";
@@ -93,6 +94,7 @@
 
     c_monique-pc = f_create_host {
       inherit pkgs;
+      inherit unstable;
       inherit lib;
       root = r_monique-pc;
       name = "monique-pc";

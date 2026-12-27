@@ -1,5 +1,6 @@
 {
   pkgs,
+  unstable,
   lib,
   root,
   name,
@@ -15,6 +16,8 @@
     # Before changing this value read the documentation for this option
     # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
     system.stateVersion = stateVersion; # Did you read the comment?
+
+    boot.kernelPackages = unstable.linuxPackages_latest;
   };
 in
   lib.nixosSystem {

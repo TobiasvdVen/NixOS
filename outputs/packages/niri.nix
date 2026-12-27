@@ -57,6 +57,15 @@
           default-column-width = {fixed = 512;};
           default-window-height = {fixed = 256;};
         }
+        {
+          matches = [
+            {
+              app-id = "steam_app_292030";
+            }
+          ];
+
+          open-on-output = "HDMI-A-1";
+        }
       ];
 
       outputs = {
@@ -78,13 +87,15 @@
           };
         };
 
-        "DP-3" = {
+        "HDMI-A-1" = {
           position = _: {
             props = {
               x = 1920 * 2;
               y = 0;
             };
           };
+
+          mode = "3840x2160@120.000";
         };
       };
     };
